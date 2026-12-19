@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control la distanță</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>Control la distanță</h1><p class="lead">Client Windows · Sesiuni numai cu aprobare vizibilă</p>
+<label for="server">Adresa serverului securizat (WSS)</label><input id="server" placeholder="wss://remote.exemplu.ro">
+<div class="actions"><button id="host">Pregătește acest PC</button><button id="join">Conectează-te cu un cod</button></div>
+<label for="code">Codul sesiunii</label><input id="code" inputmode="numeric" maxlength="6" placeholder="Cod din 6 cifre">
+<div class="actions"><button id="approve" disabled>Aprobă solicitarea</button><button id="reject" disabled>Refuză</button><button id="stop" class="danger" disabled>Oprește sesiunea</button></div>
+<p id="status" role="status">Neconectat. Introdu adresa WSS a serverului.</p>
+<video id="preview" autoplay muted playsinline></video>
+<p class="note">Partajarea ecranului nu pornește fără aprobarea ta și confirmarea ferestrei Windows. Acest prototip nu transmite încă imaginea către celălalt dispozitiv și nu controlează mouse-ul sau tastatura.</p>
+</main><script src="renderer.js"></script></body></html>
