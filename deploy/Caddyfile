@@ -1,0 +1,6 @@
+# Înlocuiește remote.example.ro cu domeniul tău public.
+# Caddy obține și reînnoiește automat certificatul TLS.
+remote.example.ro {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:8080
+}
