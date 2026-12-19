@@ -45,6 +45,10 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
     return res.end(JSON.stringify({ status: "ok", service: "control-la-distanta-signaling" }));
   }
+  if (req.url === "/" || req.url === "/index.html") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+    return res.end("<!doctype html><html lang=\"ro\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Control la distanță — Server</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#0b1020;color:#eef2ff;font:16px system-ui}main{max-width:650px;padding:32px;border:1px solid #26314d;border-radius:20px;background:#151e35}h1{font-size:clamp(28px,5vw,40px)}p{line-height:1.6;color:#b8c3da}.ok{padding:14px;border-radius:12px;background:#123326;color:#bbf7d0}code{background:#202b46;padding:3px 7px;border-radius:6px}</style></head><body><main><p>CONTROL LA DISTANȚĂ · SERVER</p><h1>Serverul de conectare</h1><p class=\"ok\">● Serverul web răspunde corect.</p><p>Aceasta este pagina principală a serverului Render. Aplicația desktop folosește conexiunea securizată WSS pentru semnalizare.</p><p>Verificare tehnică: <code>/health</code></p><p>Sesiunile necesită aprobarea explicită pe calculatorul care partajează ecranul. Această pagină nu permite controlul direct al calculatorului.</p></main></body></html>");
+  }
   res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
   res.end("Nu există această pagină.");
 });
