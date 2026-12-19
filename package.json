@@ -1,0 +1,16 @@
+{
+  "name": "control-la-distanta",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Semnalizare WebRTC pentru sesiuni de asistență la distanță aprobate explicit",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
