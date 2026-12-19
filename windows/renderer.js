@@ -17,7 +17,7 @@ function connect() {
       if (msg.type === "approval-request") { $("approve").disabled=false; $("reject").disabled=false; status("Solicitare primită. Aprobă numai dacă recunoști persoana."); }
       if (msg.type === "waiting-approval") status("Solicitarea a fost trimisă. Așteaptă aprobarea pe PC-ul controlat.");
       if (msg.type === "approved") {
-        approved=true; $("stop").disabled=false; $("approve").disabled=true; $("reject").disabled=true;
+        approved=true; $("stop").disabled=false; $("approve").disabled=true; $("reject").disabled=true; if(role==="host") $("allowInput").disabled=false;
         status("Sesiune aprobată. Confirmă capturarea ecranului în Windows.");
         if(role==="host") await startScreenShare();
       }
@@ -102,6 +102,7 @@ async function startScreenShare() {
 }
 async function disableRemoteControl() {
   $("allowInput").checked=false;
+  $("allowInput").disabled=true;
   await window.appInfo.setRemoteControlEnabled(false);
 }
 function cleanupPeer() {
