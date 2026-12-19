@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control la distanță</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<h1>Control la distanță</h1><p class="lead">Client Windows · Sesiuni numai cu aprobare vizibilă</p>
+<h1>Control la distanță</h1><p class="lead">Client Windows · sesiuni cu aprobare vizibilă</p>
 <label for="server">Adresa serverului securizat (WSS)</label><input id="server" value="wss://control-la-distanta-signaling.onrender.com" placeholder="wss://serverul-tău.onrender.com">
 <div class="actions"><button id="host">Pregătește acest PC</button><button id="join">Conectează-te cu un cod</button></div>
 <label for="code">Codul sesiunii</label><input id="code" inputmode="numeric" maxlength="6" placeholder="Cod din 6 cifre">
 <div class="actions"><button id="approve" disabled>Aprobă solicitarea</button><button id="reject" disabled>Refuză</button><button id="stop" class="danger" disabled>Oprește sesiunea</button></div>
+<label class="permission"><input id="allowInput" type="checkbox" disabled> Permit controlul mouse-ului și tastaturii pe acest PC</label>
+<p class="warning">Partajarea ecranului și controlul sunt permisiuni separate. Bifează numai dacă ai încredere în persoana conectată. Nu introduce parole sau date private în timpul sesiunii. Indicatorul și butonul de oprire rămân vizibile.</p>
 <p id="status" role="status">Neconectat. Creează o sesiune sau introdu codul primit.</p>
 <section><h2>Ecran local</h2><video id="preview" autoplay muted playsinline></video></section>
-<section><h2>Ecranul dispozitivului conectat</h2><video id="remoteVideo" autoplay playsinline></video></section>
-<p class="note">Imaginea este transmisă direct prin WebRTC după aprobarea sesiunii și confirmarea capturii Windows. În această versiune nu există încă introducere remote de mouse/tastatură și nici TURN; unele rețele pot bloca conexiunea directă.</p>
+<section><h2>Ecranul dispozitivului conectat</h2><video id="remoteVideo" autoplay playsinline tabindex="0"></video></section>
+<p class="note">Conexiunea video/input folosește WebRTC. Este necesar un PC Windows conectat și un utilizator prezent pentru aprobare. Nu controlează ecranul de autentificare, UAC sau desktopul securizat.</p>
 </main><script src="renderer.js"></script></body></html>
