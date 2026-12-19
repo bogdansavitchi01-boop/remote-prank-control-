@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Control la distanță</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">RC</span><span>Control la distanță<small>Conectare sigură între dispozitivele tale</small></span></a>
+    <span class="language">Română</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">CONECTARE CU ACORD</p>
+      <h1>Ajută-ți dispozitivele de la distanță.</h1>
+      <p class="intro">O interfață pentru solicitarea unei sesiuni de asistență între dispozitive autorizate. Persoana de la dispozitivul controlat trebuie să aprobe fiecare sesiune.</p>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-icon">⌂</div>
+        <h2>Acest dispozitiv</h2>
+        <p>Pregătește dispozitivul pentru a primi o solicitare de conectare.</p>
+        <div class="status"><span class="dot"></span><span id="device-status">Nu există nicio sesiune activă</span></div>
+        <button class="button button-secondary" id="prepare-button" type="button">Pregătește dispozitivul</button>
+        <p class="hint" id="prepare-hint">Nu se activează accesul de la distanță în fundal.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-icon">↗</div>
+        <h2>Conectare la un dispozitiv</h2>
+        <p>Introdu codul de sesiune afișat pe dispozitivul care solicită ajutor.</p>
+        <label for="session-code">Codul sesiunii</label>
+        <input id="session-code" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Ex.: 482 193">
+        <button class="button" id="request-button" type="button">Solicită conectarea</button>
+        <p class="hint" id="request-hint" role="status">Conectarea reală va fi disponibilă după instalarea serviciului securizat.</p>
+      </article>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon">i</span>
+      <div><strong>Control transparent</strong><p>O sesiune reală va începe numai după aprobarea vizibilă pe dispozitivul controlat. Utilizatorul poate opri sesiunea oricând. Nu există acces ascuns sau permanent.</p></div>
+    </section>
+    <section class="next">
+      <h2>Ce urmează?</h2>
+      <ol>
+        <li>Adăugarea aplicației pentru Android și Windows.</li>
+        <li>Conectare criptată și coduri de sesiune temporare.</li>
+        <li>Fereastră de aprobare și indicator permanent în timpul sesiunii.</li>
+        <li>Comenzi pentru mouse și tastatură numai după aprobare.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>Control la distanță · Prototip de interfață · Nu transmite încă date între dispozitive.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
