@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(32, 48, 32, 32) }
         fun label(text: String) = TextView(this).apply { this.text = text; textSize = 16f }
-        server = EditText(this).apply { hint = "wss://domeniul-tău.ro/ws"; setSingleLine(true) }
+        server = EditText(this).apply { setText("wss://control-la-distanta-signaling.onrender.com"); setSingleLine(true) }
         code = EditText(this).apply { hint = "Cod din 6 cifre"; setSingleLine(true) }
         status = label("Client Android. Introdu adresa WSS a serverului.")
         host = Button(this).apply { text = "Pregătește acest dispozitiv" }
