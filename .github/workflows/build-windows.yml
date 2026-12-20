@@ -1,0 +1,26 @@
+name: Build Windows app
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "windows/**"
+      - ".github/workflows/build-windows.yml"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: windows
+        run: npm install
+      - name: Build installer
+        working-directory: windows
+        run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: control-la-distanta-windows
+          path: windows/dist/*.exe
+          if-no-files-found: error
