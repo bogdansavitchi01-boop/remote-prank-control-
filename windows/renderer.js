@@ -32,7 +32,8 @@ function connect() {
       if (msg.type === "ice" && pc && msg.data) {
         try { await pc.addIceCandidate(msg.data); } catch (e) { console.warn("ICE candidate ignorat", e); }
       }
-      if (msg.type === "join-error" || msg.type === "rejected" || msg.type === "session-ended" || msg.type === "error") status(msg.message);
+      if (msg.type === "session-ended") { approved=false; await disableRemoteControl(); cleanupPeer(); $("stop").disabled=true; status(msg.message || "Sesiunea s-a încheiat."); }
+      if (msg.type === "join-error" || msg.type === "rejected" || msg.type === "error") { approved=false; await disableRemoteControl(); cleanupPeer(); status(msg.message || "Conexiunea a fost oprită."); }
     } catch (err) { status("Negocierea conexiunii a eșuat: "+err.message); }
   };
   return true;
