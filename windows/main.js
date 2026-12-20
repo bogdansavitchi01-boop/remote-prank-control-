@@ -14,6 +14,7 @@ ipcMain.handle("remote-control:set-enabled", async (_event, enabled) => {
 });
 ipcMain.handle("remote-control:input", async (event, input) => {
   if (!controlEnabled || !event.sender || event.sender.isDestroyed()) return { ok: false };
+  if (!input || !["move", "click", "scroll", "text"].includes(input.type)) return { ok: false };
   const now = Date.now();
   if (now - lastInputAt < 8) return { ok: false, reason: "rate" };
   lastInputAt = now;
