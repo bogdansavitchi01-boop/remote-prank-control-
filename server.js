@@ -41,7 +41,8 @@ function parseMessage(raw) {
 }
 
 const server = http.createServer((req, res) => {
-  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\\/+$/, "") || "/";
+  let pathname = new URL(req.url, "http://localhost").pathname;
+  while (pathname.length > 1 && pathname.endsWith("/")) pathname = pathname.slice(0, -1);
   if (pathname === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
     return res.end(JSON.stringify({ status: "ok", service: "control-la-distanta-signaling" }));
